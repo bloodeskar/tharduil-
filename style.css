@@ -643,10 +643,17 @@ video {
   .step-card,
   .service-card { padding: 18px; }
 
+  /* ПЕРСОНАЖ НА ФОНЕ: виден на всю ширину экрана, гаснет вниз */
   .hero-character-wrap {
     left: 0;
     width: 100vw;
-    opacity: 0.18;
+    opacity: 0.45;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 55%, rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 55%, rgba(0, 0, 0, 0) 100%);
+  }
+
+  .hero-character-wrap img {
+    object-position: center top;
   }
 }
 
