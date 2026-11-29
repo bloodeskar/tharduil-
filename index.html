@@ -22,7 +22,7 @@
 
   <!-- ИНТРО-ВИДЕО ПРИ ВХОДЕ -->
   <div id="introOverlay" class="intro-overlay">
-    <video id="introVideo" src="intro.mp4" playsinline autoplay></video>
+    <video id="introVideo" src="intro.mp4" playsinline autoplay muted></video>
     <div id="introFallback" class="intro-fallback hidden">
       <h1 class="text-anime-gradient">BO1</h1>
       <p>Python • Java • HTML • CSS</p>
@@ -38,6 +38,11 @@
       <span class="monster-mark"></span>
       <span>Bo<strong class="monster-accent">1</strong></span>
     </a>
+
+    <button id="burgerBtn" class="burger" type="button" aria-label="Меню" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
     <nav class="nav-links">
       <a href="#about">Обо мне</a>
       <a href="#skills">Стек</a>
