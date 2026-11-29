@@ -61,6 +61,29 @@ document.querySelectorAll("[data-close]").forEach((btn) => {
   btn.addEventListener("click", () => closeModal(btn.dataset.close));
 });
 
+/* ================= БУРГЕР-МЕНЮ ================= */
+function initBurger() {
+  const burgerBtn = $("burgerBtn");
+  const navLinks = document.querySelector(".nav-links");
+  if (!burgerBtn || !navLinks) return;
+
+  const closeMenu = () => {
+    burgerBtn.classList.remove("open");
+    navLinks.classList.remove("open");
+    burgerBtn.setAttribute("aria-expanded", "false");
+  };
+
+  burgerBtn.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+    burgerBtn.classList.toggle("open", isOpen);
+    burgerBtn.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  navLinks.querySelectorAll("a, button").forEach((el) => {
+    el.addEventListener("click", closeMenu);
+  });
+}
+
 /* ================= ИНТРО-ВИДЕО ПРИ ВХОДЕ ================= */
 function initIntro() {
   const overlay = $("introOverlay");
@@ -86,11 +109,10 @@ function initIntro() {
       if (fallback) fallback.classList.remove("hidden");
     });
 
-    video.play().catch(() => {
-      video.muted = true;
-      video.play().catch(() => {});
-      if (unmuteBtn) unmuteBtn.classList.remove("hidden");
-    });
+    // на телефонах видео стартует только без звука
+    video.muted = true;
+    video.play().catch(() => {});
+    if (unmuteBtn) unmuteBtn.classList.remove("hidden");
 
     if (unmuteBtn) {
       unmuteBtn.addEventListener("click", () => {
@@ -191,6 +213,7 @@ function initBgAnimation() {
   const ctx = canvas.getContext("2d");
   const heroWrap = document.querySelector(".hero-character-wrap");
   const lightning = $("lightning");
+  const isMobile = window.matchMedia("(max-width: 768px)").matches;
 
   let w = (canvas.width = window.innerWidth);
   let h = (canvas.height = window.innerHeight);
@@ -203,6 +226,8 @@ function initBgAnimation() {
   let bolts = [];
 
   window.addEventListener("resize", () => {
+    // на телефоне при скролле меняется только высота (адресная строка) — игнорируем
+    if (window.innerWidth === w) return;
     w = canvas.width = window.innerWidth;
     h = canvas.height = window.innerHeight;
   });
@@ -215,6 +240,8 @@ function initBgAnimation() {
   });
 
   function spawnLightning() {
+    if (document.hidden) return;
+
     if (lightning) {
       lightning.style.opacity = "1";
       setTimeout(() => (lightning.style.opacity = "0"), 90);
@@ -253,7 +280,7 @@ function initBgAnimation() {
     if (Math.random() < 0.65) spawnLightning();
   }, 4800);
 
-  const drops = Array.from({ length: 65 }, () => ({
+  const drops = Array.from({ length: isMobile ? 28 : 65 }, () => ({
     x: Math.random() * w,
     y: Math.random() * h,
     len: Math.random() * 24 + 16,
@@ -262,7 +289,7 @@ function initBgAnimation() {
     alpha: Math.random() * 0.26 + 0.1,
   }));
 
-  const embers = Array.from({ length: 24 }, () => ({
+  const embers = Array.from({ length: isMobile ? 10 : 24 }, () => ({
     x: Math.random() * w,
     y: Math.random() * h,
     r: Math.random() * 2.2 + 1,
@@ -309,7 +336,7 @@ function initBgAnimation() {
       ctx.globalAlpha = b.alpha;
       ctx.strokeStyle = "#f4f7ff";
       ctx.shadowColor = "#ff3b4a";
-      ctx.shadowBlur = 18;
+      ctx.shadowBlur = isMobile ? 6 : 18;
       ctx.lineWidth = 2.2;
 
       ctx.beginPath();
@@ -349,6 +376,7 @@ function initBgAnimation() {
   draw();
 }
 
+initBurger();
 initIntro();
 renderPortfolio();
 initBgAnimation();
