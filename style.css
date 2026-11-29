@@ -572,9 +572,22 @@ video {
 
 /* ================= АДАПТАЦИЯ: ПЛАНШЕТЫ И ТЕЛЕФОНЫ ================= */
 @media (max-width: 768px) {
+  /* ШАПКА: прозрачная вверху страницы, темнеет при прокрутке */
   .navbar {
     flex-wrap: nowrap;
     padding: 12px 4%;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-bottom-color: transparent;
+    transition: background 0.25s, border-color 0.25s;
+  }
+
+  .navbar.scrolled {
+    background: rgba(7, 8, 11, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom-color: var(--border);
   }
 
   .monster-logo { font-size: 1.25rem; }
