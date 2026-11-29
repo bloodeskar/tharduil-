@@ -719,3 +719,16 @@ video {
     bottom: 16px;
   }
 }
+
+/* прячем шахматку: видна только область с персонажем */
+.hero-character-wrap {
+  -webkit-mask-image: radial-gradient(ellipse 50% 65% at 68% 40%, #000 35%, transparent 80%);
+  mask-image: radial-gradient(ellipse 50% 65% at 68% 40%, #000 35%, transparent 80%);
+}
+
+@media (max-width: 768px) {
+  .hero-character-wrap {
+    -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 35%, #000 35%, transparent 80%);
+    mask-image: radial-gradient(ellipse 60% 70% at 50% 35%, #000 35%, transparent 80%);
+  }
+}
