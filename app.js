@@ -380,3 +380,9 @@ initBurger();
 initIntro();
 renderPortfolio();
 initBgAnimation();
+
+
+const navbar = document.querySelector(".navbar");
+const onScroll = () => navbar.classList.toggle("scrolled", window.scrollY > 40);
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
