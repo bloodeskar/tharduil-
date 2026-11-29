@@ -386,3 +386,15 @@ const navbar = document.querySelector(".navbar");
 const onScroll = () => navbar.classList.toggle("scrolled", window.scrollY > 40);
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
+
+const heroWrapEl = document.querySelector(".hero-character-wrap");
+const heroAltImg = $("bgHeroImg2");
+
+window.addEventListener(
+  "scroll",
+  () => {
+    const altReady = heroAltImg && heroAltImg.complete && heroAltImg.naturalWidth > 0;
+    heroWrapEl.classList.toggle("alt", altReady && window.scrollY > 300);
+  },
+  { passive: true }
+);
